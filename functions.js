@@ -3,7 +3,7 @@ import { nanoid } from 'nanoid';
 
 function generateReport(id = null, weapons, text, terroristName = null) {
   if (!id || id.trim().length === 0) {
-    id = nanoid(1);
+    id = nanoid();
   }
   if (!terroristName || terroristName.trim().length === 0) {
     return {
