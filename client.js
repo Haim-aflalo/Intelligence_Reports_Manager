@@ -46,17 +46,19 @@ while (true) {
     case '5':
       const EdId = input('enter an id to edit a report ');
       let obj = {};
-      while (true) {
+      let flag = true;
+      while (flag) {
         let key = input('enter the key model to update ');
         let value = input('enter the value model to update ');
         obj[key] = value;
         let choice = input('another thing ? (y/n) ');
         if (choice == 'n') {
-          break;
+          flag = false;
         }
       }
       editData(EdId, obj);
       console.log(db);
+      continue;
 
     case '0':
       break;

@@ -8,14 +8,14 @@ function generateReport(id = null, weapons, text, terroristName = null) {
   if (!terroristName || terroristName.trim().length === 0) {
     return {
       id: id,
-      weapons: weapons,
+      weapons: [weapons],
       text: text,
       terroristName: 'Muhammad — unknown last name',
     };
   } else {
     return {
       id: id,
-      weapons: weapons,
+      weapons: [weapons],
       text: text,
       terroristName: terroristName,
     };
@@ -75,7 +75,11 @@ function editData(id, updates) {
         if (!key in obj) {
           throw new Error('invalid updates');
         }
-        obj[key] = updates[key];
+        if (key == 'weapons') {
+          obj[key] = [updates[key]];
+        } else {
+          obj[key] = updates[key];
+        }
       }
       return db;
     }
